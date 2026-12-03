@@ -2,7 +2,7 @@
 
 A conversion-focused landing page and mini blog for a solar-powered cold chain company that fights post-harvest loss. It serves farmers, food businesses and health providers who need reliable cold storage and cooling logistics.
 
-Built by [Nexus Digital](https://github.com/your-username).
+Built by [Blessed Ogobor](https://github.com/Bfranky) — Nexus Digital.
 
 Live demo: https://your-demo-link.netlify.app
 
@@ -59,8 +59,8 @@ Requirements: Node.js 18 or newer and npm.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/solar-cold-chain-landing-page.git
-cd solar-cold-chain-landing-page
+git clone https://github.com/Bfranky/coldchain-agritech-website.git
+cd coldchain-agritech-website
 
 # 2. Install dependencies
 npm install
@@ -125,7 +125,7 @@ Photos are free stock images used under their licences. Add each credit here, fo
 
 ## About This Project
 
-This is a portfolio sample showing a client-style landing page build, from audience research and page structure to design, forms and deployment. The brand name and content are placeholders.
+I built this as a client-style landing page project, covering everything from audience research and page structure to design, forms, and deployment. The brand name and content are placeholders.
 
 ## Licence
 
@@ -133,6 +133,5 @@ Released under the MIT Licence.
 
 ## Contact
 
-Built by Your Name, Nexus Digital.
-Email: your-email@example.com
-Portfolio: https://your-portfolio-link
+Built by Blessed Ogobor, Nexus Digital.
+Email: blessedogobor@gmail.com
