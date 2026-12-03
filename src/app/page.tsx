@@ -196,13 +196,24 @@ export default function HomePage() {
         </section>
 
         {/* 4. Our Solution (3 columns) */}
-        <section className="bg-mint/45 py-14 sm:py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="text-center font-serif text-3xl font-bold text-ink sm:text-4xl">
+        <section className="relative overflow-hidden bg-ink py-16 sm:py-24">
+          <Image
+            src="/images/solar-panels.jpg"
+            alt="Solar panels powering off-grid cold storage"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/55 to-ink/70"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+            <h2 className="text-center font-serif text-3xl font-bold text-warm sm:text-4xl">
               Our solution
             </h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-3">
-              <div className="rounded-2xl border border-ink/10 bg-warm p-6">
+              <div className="rounded-2xl border border-warm/20 bg-warm/95 p-6 shadow-lg backdrop-blur-sm">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-mint text-ink">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1" />
@@ -217,7 +228,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-ink/10 bg-warm p-6">
+              <div className="rounded-2xl border border-warm/20 bg-warm/95 p-6 shadow-lg backdrop-blur-sm">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-mint text-ink">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <rect x="1" y="3" width="15" height="13" rx="2" />
@@ -235,7 +246,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-ink/10 bg-warm p-6">
+              <div className="rounded-2xl border border-warm/20 bg-warm/95 p-6 shadow-lg backdrop-blur-sm">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-mint text-ink">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M3 21h18M5 21V7l7-4 7 4v14" />
@@ -330,7 +341,7 @@ export default function HomePage() {
             className="object-cover object-center"
           />
           <div
-            className="absolute inset-0 bg-ink/85 backdrop-blur-[1px]"
+            className="absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/50 to-ink/70"
             aria-hidden="true"
           />
 
@@ -502,7 +513,7 @@ export default function HomePage() {
         {/* 11. Adaptive Enquiry Form */}
         <section
           id="quote"
-          className="relative overflow-hidden border-t border-ink/10 bg-mint py-16 sm:py-24"
+          className="relative overflow-hidden border-t border-ink/10 bg-ink py-16 sm:py-24"
         >
           <Image
             src="/images/cooling-van.jpg"
@@ -512,15 +523,15 @@ export default function HomePage() {
             className="object-cover object-center"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-b from-mint/90 via-warm/90 to-mint/95"
+            className="absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/50 to-ink/70"
             aria-hidden="true"
           />
           <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
             <div className="mb-8 text-center">
-              <h2 className="font-serif text-3xl font-bold text-ink sm:text-4xl">
+              <h2 className="font-serif text-3xl font-bold text-warm sm:text-4xl">
                 Get a quote for your produce, business or build
               </h2>
-              <p className="mt-2 text-base text-ink/80">
+              <p className="mt-2 text-base text-mint/90">
                 Choose who you are below and we will show only the questions
                 that fit your need.
               </p>
