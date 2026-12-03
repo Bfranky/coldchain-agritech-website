@@ -318,13 +318,28 @@ export default function HomePage() {
         </section>
 
         {/* 6. How It Works */}
-        <section id="how-it-works" className="bg-mint/45 py-14 sm:py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <section
+          id="how-it-works"
+          className="relative overflow-hidden bg-ink py-16 sm:py-24"
+        >
+          <Image
+            src="/images/farmers-produce.jpg"
+            alt="Fresh harvested produce ready for cold chain storage"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            className="absolute inset-0 bg-ink/85 backdrop-blur-[1px]"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
             <div className="text-center">
-              <h2 className="font-serif text-3xl font-bold text-ink sm:text-4xl">
+              <h2 className="font-serif text-3xl font-bold text-warm sm:text-4xl">
                 How it works
               </h2>
-              <p className="mt-2 text-base text-muted">
+              <p className="mt-2 text-base text-mint/90">
                 Six simple steps from enquiry to fresh delivery.
               </p>
             </div>
@@ -333,7 +348,7 @@ export default function HomePage() {
               {HOW_IT_WORKS.map((item) => (
                 <div
                   key={item.step}
-                  className="rounded-2xl border border-ink/10 bg-warm p-5"
+                  className="rounded-2xl border border-warm/20 bg-warm/95 p-5 shadow-lg backdrop-blur-sm"
                 >
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-leaf text-sm font-semibold text-ink">
                     {item.step}
@@ -348,7 +363,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <p className="mt-6 text-center text-sm text-muted">
+            <p className="mt-6 text-center text-sm text-mint/85">
               Custom solar cold room and van builds follow a dedicated path:
               site visit, engineering design, quote, installation and ongoing
               maintenance.
@@ -485,13 +500,27 @@ export default function HomePage() {
         </section>
 
         {/* 11. Adaptive Enquiry Form */}
-        <section id="quote" className="border-t border-ink/10 bg-warm py-14 sm:py-20">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <section
+          id="quote"
+          className="relative overflow-hidden border-t border-ink/10 bg-mint py-16 sm:py-24"
+        >
+          <Image
+            src="/images/cooling-van.jpg"
+            alt="Refrigerated cooling van ready for dispatch"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-mint/90 via-warm/90 to-mint/95"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
             <div className="mb-8 text-center">
               <h2 className="font-serif text-3xl font-bold text-ink sm:text-4xl">
                 Get a quote for your produce, business or build
               </h2>
-              <p className="mt-2 text-base text-muted">
+              <p className="mt-2 text-base text-ink/80">
                 Choose who you are below and we will show only the questions
                 that fit your need.
               </p>

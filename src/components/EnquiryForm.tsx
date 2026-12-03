@@ -174,14 +174,27 @@ export function EnquiryForm() {
   }
 
   const inputClass =
-    "min-h-[48px] w-full rounded-xl border border-ink/20 bg-warm px-3.5 py-2.5 text-ink placeholder:text-muted/70";
+    "min-h-[48px] w-full rounded-xl border border-ink/20 bg-warm px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-shadow focus:border-ink focus:outline-none focus:ring-2 focus:ring-leaf/50";
 
   const pillClass = (selected: boolean) =>
-    `flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border px-3.5 py-2 text-center text-sm font-medium transition-colors ${
+    `flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-all ${
       selected
-        ? "border-ink bg-leaf font-semibold text-ink"
-        : "border-ink/20 bg-warm text-ink hover:bg-mint/70"
+        ? "border-ink bg-leaf/90 font-semibold text-ink shadow-sm"
+        : "border-ink/15 bg-mint/35 text-ink hover:border-ink/30 hover:bg-mint/70"
     }`;
+
+  const renderCheck = (selected: boolean) => (
+    <span
+      aria-hidden="true"
+      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[11px] font-bold transition-colors ${
+        selected
+          ? "border-ink bg-ink text-warm"
+          : "border-ink/30 bg-warm text-transparent"
+      }`}
+    >
+      ✓
+    </span>
+  );
 
   if (success) {
     return (
@@ -226,8 +239,36 @@ export function EnquiryForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-7 rounded-3xl border border-ink/15 bg-mint/65 p-5 sm:p-8"
+      className="space-y-5 rounded-3xl border border-ink/15 bg-mint/85 p-4 shadow-xl backdrop-blur-md sm:p-8"
     >
+      {/* Form Progress Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-ink/10 bg-warm/90 px-4 py-3 text-xs font-semibold text-ink">
+        <span className="flex items-center gap-1.5">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-leaf text-[11px] font-bold text-ink">
+            1
+          </span>
+          Who you are
+        </span>
+        <span className="text-muted" aria-hidden="true">
+          →
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-leaf text-[11px] font-bold text-ink">
+            2
+          </span>
+          Your needs
+        </span>
+        <span className="text-muted" aria-hidden="true">
+          →
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-leaf text-[11px] font-bold text-ink">
+            3
+          </span>
+          Contact &amp; WhatsApp
+        </span>
+      </div>
+
       {/* Honeypot */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="companyWebsite">Website</label>
@@ -242,7 +283,7 @@ export function EnquiryForm() {
       </div>
 
       {/* Step 1: I am a... */}
-      <div>
+      <div className="rounded-2xl border border-ink/10 bg-warm p-5 shadow-sm sm:p-6">
         <span className="mb-3 block font-serif text-xl font-bold text-ink">
           Step 1: I am a...
         </span>
@@ -254,14 +295,26 @@ export function EnquiryForm() {
                 key={opt.value}
                 type="button"
                 onClick={() => setRole(opt.value)}
-                className={`flex min-h-[56px] flex-col items-start justify-center rounded-2xl border px-4 py-3 text-left transition-colors ${
+                className={`flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all ${
                   active
-                    ? "border-ink bg-leaf text-ink"
-                    : "border-ink/15 bg-warm text-ink hover:bg-mint"
+                    ? "border-ink bg-leaf/90 text-ink shadow-sm ring-2 ring-ink/10"
+                    : "border-ink/15 bg-mint/30 text-ink hover:border-ink/30 hover:bg-mint/70"
                 }`}
               >
-                <span className="font-semibold">{opt.label}</span>
-                <span className="text-xs text-ink/75">{opt.hint}</span>
+                <div>
+                  <span className="block font-semibold">{opt.label}</span>
+                  <span className="text-xs text-ink/75">{opt.hint}</span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
+                    active
+                      ? "border-ink bg-ink text-warm"
+                      : "border-ink/25 bg-warm text-transparent"
+                  }`}
+                >
+                  ✓
+                </span>
               </button>
             );
           })}
@@ -269,7 +322,7 @@ export function EnquiryForm() {
       </div>
 
       {/* Step 2: Adaptive fields */}
-      <div className="space-y-5 border-t border-ink/10 pt-6">
+      <div className="space-y-5 rounded-2xl border border-ink/10 bg-warm p-5 shadow-sm sm:p-6">
         <span className="block font-serif text-xl font-bold text-ink">
           Step 2: Tell us what you need
         </span>
@@ -294,21 +347,22 @@ export function EnquiryForm() {
               <span className="mb-1.5 block text-sm font-semibold">
                 Crops or products
               </span>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {FARMER_CROPS.map((crop) => (
-                  <label
-                    key={crop}
-                    className={pillClass(formData.crops.includes(crop))}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={formData.crops.includes(crop)}
-                      onChange={() => toggleArray("crops", crop)}
-                      className="sr-only"
-                    />
-                    <span>{crop}</span>
-                  </label>
-                ))}
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {FARMER_CROPS.map((crop) => {
+                  const selected = formData.crops.includes(crop);
+                  return (
+                    <label key={crop} className={pillClass(selected)}>
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => toggleArray("crops", crop)}
+                        className="sr-only"
+                      />
+                      {renderCheck(selected)}
+                      <span>{crop}</span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
 
@@ -316,21 +370,22 @@ export function EnquiryForm() {
               <span className="mb-1.5 block text-sm font-semibold">
                 What do you need?
               </span>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {FARMER_NEEDS.map((need) => (
-                  <label
-                    key={need}
-                    className={pillClass(formData.needs.includes(need))}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={formData.needs.includes(need)}
-                      onChange={() => toggleArray("needs", need)}
-                      className="sr-only"
-                    />
-                    <span>{need}</span>
-                  </label>
-                ))}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {FARMER_NEEDS.map((need) => {
+                  const selected = formData.needs.includes(need);
+                  return (
+                    <label key={need} className={pillClass(selected)}>
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => toggleArray("needs", need)}
+                        className="sr-only"
+                      />
+                      {renderCheck(selected)}
+                      <span>{need}</span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
           </>
@@ -405,21 +460,22 @@ export function EnquiryForm() {
               <span className="mb-1.5 block text-sm font-semibold">
                 What do you need?
               </span>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {BUSINESS_NEEDS.map((need) => (
-                  <label
-                    key={need}
-                    className={pillClass(formData.needs.includes(need))}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={formData.needs.includes(need)}
-                      onChange={() => toggleArray("needs", need)}
-                      className="sr-only"
-                    />
-                    <span>{need}</span>
-                  </label>
-                ))}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {BUSINESS_NEEDS.map((need) => {
+                  const selected = formData.needs.includes(need);
+                  return (
+                    <label key={need} className={pillClass(selected)}>
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => toggleArray("needs", need)}
+                        className="sr-only"
+                      />
+                      {renderCheck(selected)}
+                      <span>{need}</span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
           </>
@@ -479,21 +535,22 @@ export function EnquiryForm() {
               <span className="mb-1.5 block text-sm font-semibold">
                 Goods to store or move
               </span>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                {HEALTH_GOODS.map((item) => (
-                  <label
-                    key={item}
-                    className={pillClass(formData.healthGoods.includes(item))}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={formData.healthGoods.includes(item)}
-                      onChange={() => toggleArray("healthGoods", item)}
-                      className="sr-only"
-                    />
-                    <span>{item}</span>
-                  </label>
-                ))}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {HEALTH_GOODS.map((item) => {
+                  const selected = formData.healthGoods.includes(item);
+                  return (
+                    <label key={item} className={pillClass(selected)}>
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => toggleArray("healthGoods", item)}
+                        className="sr-only"
+                      />
+                      {renderCheck(selected)}
+                      <span>{item}</span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
 
@@ -518,21 +575,22 @@ export function EnquiryForm() {
               <span className="mb-1.5 block text-sm font-semibold">
                 What do you need?
               </span>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {HEALTH_NEEDS.map((need) => (
-                  <label
-                    key={need}
-                    className={pillClass(formData.needs.includes(need))}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={formData.needs.includes(need)}
-                      onChange={() => toggleArray("needs", need)}
-                      className="sr-only"
-                    />
-                    <span>{need}</span>
-                  </label>
-                ))}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {HEALTH_NEEDS.map((need) => {
+                  const selected = formData.needs.includes(need);
+                  return (
+                    <label key={need} className={pillClass(selected)}>
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => toggleArray("needs", need)}
+                        className="sr-only"
+                      />
+                      {renderCheck(selected)}
+                      <span>{need}</span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
           </>
@@ -643,10 +701,10 @@ export function EnquiryForm() {
         </div>
       </div>
 
-      {/* Contact fields */}
-      <div className="space-y-4 border-t border-ink/10 pt-6">
+      {/* Step 3: Contact fields */}
+      <div className="space-y-4 rounded-2xl border border-ink/10 bg-warm p-5 shadow-sm sm:p-6">
         <span className="block font-serif text-xl font-bold text-ink">
-          Your contact details
+          Step 3: Your contact details
         </span>
 
         <div className="grid gap-4 sm:grid-cols-3">
@@ -724,7 +782,10 @@ export function EnquiryForm() {
       </div>
 
       {submitError && (
-        <p role="alert" className="text-sm font-semibold text-ink">
+        <p
+          role="alert"
+          className="rounded-xl border border-ink/20 bg-warm px-4 py-3 text-sm font-semibold text-ink"
+        >
           {submitError}
         </p>
       )}
@@ -732,9 +793,10 @@ export function EnquiryForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="min-h-[54px] w-full rounded-xl bg-leaf px-6 text-base font-semibold text-ink transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-leaf px-6 text-base font-semibold text-ink shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg disabled:pointer-events-none disabled:opacity-60"
       >
-        {isSubmitting ? "Sending enquiry..." : "Request a Quote"}
+        <span>{isSubmitting ? "Sending enquiry..." : "Request a Quote"}</span>
+        {!isSubmitting && <span aria-hidden="true">→</span>}
       </button>
     </form>
   );

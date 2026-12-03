@@ -4,9 +4,9 @@ export const COMPANY_CONFIG = {
   tagline:
     "Solar-powered cold rooms and cooling logistics that stop post-harvest loss for farmers, businesses and health providers.",
   city: "Lagos & Ogun State, Nigeria",
-  phoneDisplay: "+234 800 000 0000",
-  phoneHref: "tel:+2348000000000",
-  whatsappNumber: "2348000000000",
+  phoneDisplay: "+234 806 980 0549",
+  phoneHref: "tel:+2348069800549",
+  whatsappNumber: "2348069800549",
   email: "hello@adeomotayo.com",
   workingHours: "Mon – Sat: 7:00 AM – 6:00 PM",
   social: {
