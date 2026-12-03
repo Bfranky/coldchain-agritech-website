@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -74,16 +75,30 @@ export default function HomePage() {
 
       <main>
         {/* 2. Hero */}
-        <section className="bg-mint/55 py-12 sm:py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
-            <div>
-              <span className="inline-block rounded-full bg-frost px-3.5 py-1 text-xs font-semibold text-ink">
+        <section className="relative overflow-hidden bg-ink py-16 sm:py-24 lg:py-28">
+          <Image
+            src="/images/hero-solar-hub.jpg"
+            alt="Solar-powered cold storage hub with fresh produce crates"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/75 to-ink/45"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full border border-leaf/40 bg-leaf/20 px-4 py-1.5 text-xs font-semibold tracking-wide text-mint backdrop-blur-sm">
+                <span className="h-2 w-2 rounded-full bg-leaf" />
                 100% Solar-Powered Cold Chain
               </span>
-              <h1 className="mt-4 font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
+              <h1 className="mt-5 font-serif text-4xl font-bold leading-tight text-warm sm:text-5xl lg:text-6xl">
                 Keep your harvest fresh. Keep your profit.
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-mint/90 sm:text-lg">
                 Solar-powered cold rooms and cooling logistics that stop
                 post-harvest loss for farmers, businesses and health providers.
               </p>
@@ -91,23 +106,59 @@ export default function HomePage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="#quote"
-                  className="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-leaf px-7 text-base font-semibold text-ink transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-leaf px-7 text-base font-semibold text-ink shadow-lg shadow-ink/25 transition-all hover:-translate-y-0.5 hover:opacity-95"
                 >
                   Get a Quote
                 </Link>
                 <Link
                   href="#services"
-                  className="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-ink/25 bg-warm px-7 text-base font-medium text-ink transition-colors hover:bg-mint"
+                  className="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-warm/40 bg-warm/10 px-7 text-base font-medium text-warm backdrop-blur-sm transition-colors hover:bg-warm/20"
                 >
                   Store Your Produce
                 </Link>
               </div>
             </div>
 
-            <VisualPlaceholder
-              kind="hero"
-              caption="Solar cold room and fresh produce crates (replace with real farm/cold room photo)"
-            />
+            <div className="lg:col-span-5">
+              <div className="rounded-3xl border border-warm/20 bg-warm/95 p-6 shadow-2xl backdrop-blur-md sm:p-7">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  Reliable Off-Grid Cooling
+                </p>
+                <h2 className="mt-1.5 font-serif text-2xl font-bold text-ink">
+                  Built for Nigerian farms, markets &amp; clinics
+                </h2>
+                <div className="mt-5 grid grid-cols-3 gap-3 text-center">
+                  <div className="rounded-2xl bg-mint/70 p-3">
+                    <p className="font-serif text-xl font-bold text-ink">
+                      24/7
+                    </p>
+                    <p className="mt-0.5 text-[11px] font-medium text-muted">
+                      Solar Power
+                    </p>
+                  </div>
+                  <div className="rounded-2xl bg-frost/80 p-3">
+                    <p className="font-serif text-xl font-bold text-ink">
+                      0–15°C
+                    </p>
+                    <p className="mt-0.5 text-[11px] font-medium text-muted">
+                      Precise Temp
+                    </p>
+                  </div>
+                  <div className="rounded-2xl bg-mint/70 p-3">
+                    <p className="font-serif text-xl font-bold text-ink">
+                      Zero
+                    </p>
+                    <p className="mt-0.5 text-[11px] font-medium text-muted">
+                      Diesel Fumes
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-5 text-sm leading-relaxed text-muted">
+                  Pay-as-you-store crates, refrigerated van dispatch, or custom
+                  solar cold rooms installed on-site.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -218,10 +269,10 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            <div className="space-y-4 rounded-2xl border border-ink/10 bg-warm p-5">
+            <div className="space-y-4 rounded-2xl border border-ink/10 bg-warm p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
               <VisualPlaceholder
                 kind="produce"
-                caption="Farmers growing tomatoes, peppers, fruits, fish & poultry"
+                caption="Fresh tomatoes, peppers & greens packed for cooling"
               />
               <h3 className="font-serif text-xl font-bold text-ink">Farmers</h3>
               <p className="text-sm leading-relaxed text-muted">
@@ -230,10 +281,10 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="space-y-4 rounded-2xl border border-ink/10 bg-warm p-5">
+            <div className="space-y-4 rounded-2xl border border-ink/10 bg-warm p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
               <VisualPlaceholder
                 kind="van"
-                caption="Restaurants, hotels, supermarkets, caterers & wholesalers"
+                caption="Refrigerated cooling vans for reliable food logistics"
               />
               <h3 className="font-serif text-xl font-bold text-ink">
                 Businesses
@@ -244,10 +295,10 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="space-y-4 rounded-2xl border border-ink/10 bg-warm p-5">
+            <div className="space-y-4 rounded-2xl border border-ink/10 bg-warm p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
               <VisualPlaceholder
                 kind="cold-room"
-                caption="Clean temperature-controlled storage for health supplies"
+                caption="Temperature-controlled storage for medical & pharma supplies"
               />
               <h3 className="font-serif text-xl font-bold text-ink">
                 Health &amp; Pharma
@@ -340,15 +391,15 @@ export default function HomePage() {
             <div className="space-y-6">
               <VisualPlaceholder
                 kind="solar"
-                caption="Solar panels powering off-grid cold rooms"
+                caption="Solar panels powering off-grid walk-in cold rooms"
               />
 
               {/* 8. Why Solar */}
-              <div className="rounded-3xl border border-ink/10 bg-mint p-6 sm:p-8">
+              <div className="rounded-3xl border border-ink/10 bg-mint p-6 shadow-sm sm:p-8">
                 <h3 className="font-serif text-2xl font-bold text-ink">
                   Why solar power?
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-sm text-ink/90 sm:text-base">
+                <ul className="mt-4 space-y-3 text-sm text-ink/90 sm:text-base">
                   <li>
                     <strong>Lower running costs:</strong> No daily diesel bills
                     eating into your profit.
@@ -362,32 +413,6 @@ export default function HomePage() {
                     around food or health supplies.
                   </li>
                 </ul>
-              </div>
-
-              {/* 9. Case Study Preview (demo layout) */}
-              <div className="rounded-3xl border border-ink/15 bg-warm p-6">
-                <span className="inline-block rounded-full bg-frost px-3 py-1 text-xs font-semibold text-ink">
-                  Case Study Format (Demo Preview)
-                </span>
-                <h3 className="mt-3 font-serif text-xl font-bold text-ink">
-                  Tomato Aggregation &amp; Cooling Pilot
-                </h3>
-                <div className="mt-3 space-y-2 text-sm text-muted">
-                  <p>
-                    <strong className="text-ink">Challenge:</strong> Peak-season
-                    harvest losses during hot transport.
-                  </p>
-                  <p>
-                    <strong className="text-ink">Solution:</strong> Crate
-                    pre-cooling in a solar cold room plus scheduled cold van
-                    dispatch.
-                  </p>
-                  <p>
-                    <strong className="text-ink">Target outcome:</strong>{" "}
-                    Longer shelf life and stronger farm-gate prices (client
-                    pilot metrics will appear here).
-                  </p>
-                </div>
               </div>
             </div>
           </div>
